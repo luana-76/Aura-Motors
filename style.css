@@ -1,0 +1,285 @@
+/* --- DESIGN TOKENS & RESET --- */
+:root {
+    --bg-color: #F9F8F6;
+    --text-main: #1A1A1A;
+    --text-muted: #666666;
+    --accent-color: #8A7964;
+    --accent-hover: #6c5e4d;
+    --white: #FFFFFF;
+    --font-ui: 'Inter', sans-serif;
+    --font-display: 'Playfair Display', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-ui);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* --- NAVBAR --- */
+nav {
+    position: absolute;
+    top: 0; width: 100%;
+    padding: 2rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--white);
+    z-index: 10;
+}
+
+.logo { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; }
+.nav-links { display: flex; gap: 2rem; font-size: 0.9rem; }
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 85vh;
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-family: var(--font-display);
+    font-size: 6rem;
+    line-height: 1;
+    margin-bottom: 1rem;
+    letter-spacing: -2px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    max-width: 500px;
+    font-weight: 300;
+}
+
+/* --- FLOATING SEARCH BAR --- */
+.search-container {
+    background: var(--accent-color);
+    color: var(--white);
+    max-width: 1000px;
+    margin: -40px auto 0;
+    position: relative;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) auto;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.search-item {
+    display: flex;
+    flex-direction: column;
+    padding: 0 1rem;
+    border-right: 1px solid rgba(255,255,255,0.2);
+}
+
+.search-item:nth-child(4) { border-right: none; }
+.search-item span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8; margin-bottom: 5px; }
+.search-item strong { font-size: 1rem; font-weight: 400; }
+
+.btn-explore {
+    background: var(--white);
+    color: var(--accent-color);
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* --- EDITORIAL ASYMMETRICAL SECTION --- */
+.editorial {
+    padding: 8rem 5%;
+    text-align: center;
+}
+
+.editorial > h2 {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    margin-bottom: 4rem;
+}
+
+.editorial-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: center;
+    text-align: left;
+}
+
+.text-block h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.text-block p {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.btn-dark {
+    background: var(--text-main); color: var(--white);
+    padding: 0.8rem 1.5rem; border-radius: 4px; border: none; cursor: pointer;
+}
+
+.image-collage {
+    display: flex;
+    gap: 1rem;
+    grid-column: span 2;
+}
+
+.img-tall {
+    width: 50%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: #e0e0e0;
+    display: block;
+}
+
+.img-short-container {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+.img-short {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: #e0e0e0;
+    display: block;
+}
+
+.img-caption {
+    font-size: 0.8rem;
+    text-align: left;
+    color: var(--text-muted);
+}
+
+/* --- CAR CARDS (Pick Your Ride) --- */
+.inventory {
+    padding: 5rem 5%;
+    background: var(--white);
+}
+
+.inventory-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    max-width: 1200px;
+    margin-left: auto; margin-right: auto;
+}
+
+.inventory-header h2 {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+}
+
+.inventory-header p {
+    color: var(--text-muted);
+    max-width: 300px;
+    text-align: right;
+    font-size: 0.9rem;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--bg-color);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+}
+
+.card-img-wrapper {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tag {
+    position: absolute;
+    top: 15px; left: 15px;
+    background: rgba(255,255,255,0.9);
+    color: var(--text-main);
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border-radius: 20px;
+}
+
+.card-content { padding: 1.5rem; }
+.card-title { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 0.2rem; }
+.card-subtitle { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem; }
+
+.card-specs {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #e0e0e0;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 0.8rem 0;
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.card-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-price strong { font-size: 1.2rem; color: var(--text-main); }
+.card-price a { font-size: 0.8rem; color: var(--text-muted); }
+.card-price a:hover { text-decoration: underline; color: var(--accent-color); }
+
+/* RESPONSIVIDADE BÁSICA */
+@media (max-width: 900px) {
+    .search-container { grid-template-columns: 1fr 1fr; gap: 1rem; padding: 2rem; margin: -20px 20px 0; }
+    .search-item { border: none; padding: 0; }
+    .btn-explore { grid-column: span 2; margin-top: 1rem; }
+    .editorial-grid { grid-template-columns: 1fr; }
+    .image-collage { grid-column: span 1; }
+    .hero h1 { font-size: 4rem; }
+    .inventory-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .inventory-header p { text-align: left; }
+}
